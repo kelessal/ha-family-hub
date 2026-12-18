@@ -20,7 +20,7 @@ Family Hub'daki bir belgeyi (PDF, JPEG, PNG) evin IPP yazıcısından basan Home
 
 Elle kurulum: `custom_components/family_hub` klasörünü Home Assistant'ın `config/custom_components/` klasörüne kopyalayın.
 
-En az Home Assistant 2026.12 gerekir (IPP kütüphanesi `aioipp`, çekirdeğin IPP entegrasyonuyla aynı sürüm).
+En az Home Assistant 2026.10 gerekir. IPP kütüphanesi `aioipp`'i çekirdeğin IPP entegrasyonuyla paylaşır, kendi sürümünü kurmaz (en az 0.19.3).
 
 ### Yazıcı varlıkları
 
@@ -93,7 +93,7 @@ A Home Assistant integration that prints a document (PDF, JPEG, PNG) from Family
 
 Manual installation: copy `custom_components/family_hub` into Home Assistant's `config/custom_components/`.
 
-Requires Home Assistant 2026.12 or newer (IPP library `aioipp`, the same version as the core IPP integration).
+Requires Home Assistant 2026.10 or newer. It shares the IPP library `aioipp` with the core IPP integration and does not install its own version (0.19.3 or newer).
 
 ### Printer entities
 
