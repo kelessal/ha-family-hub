@@ -1,0 +1,62 @@
+print:
+  fields:
+    printer:
+      required: true
+      selector:
+        entity:
+          integration: family_hub
+          domain: sensor
+    job_id:
+      required: true
+      selector:
+        text:
+    url:
+      required: true
+      selector:
+        text:
+          type: url
+    result_url:
+      required: true
+      selector:
+        text:
+          type: url
+    token:
+      required: true
+      selector:
+        text:
+          type: password
+    document_name:
+      selector:
+        text:
+    content_type:
+      required: true
+      selector:
+        select:
+          options:
+            - application/pdf
+            - image/jpeg
+            - image/png
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: box
+    sides:
+      selector:
+        select:
+          options:
+            - one-sided
+            - two-sided-long-edge
+            - two-sided-short-edge
+    color_mode:
+      selector:
+        select:
+          options:
+            - auto
+            - color
+            - monochrome
+    media:
+      selector:
+        text:

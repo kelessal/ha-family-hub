@@ -1,0 +1,150 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Family Hub",
+        "description": "Family Hub'daki belgeler burada eklenen yazıcılardan basılır.",
+        "data": {
+          "url": "Family Hub adresi",
+          "printer_uri": "Yazıcı adresi (isteğe bağlı)"
+        },
+        "data_description": {
+          "url": "Yazdırma işi yalnız indirme ve sonuç adresleri bu adresteyse kabul edilir.",
+          "printer_uri": "ipp:// ya da ipps:// adresi, ör. ipp://192.168.1.10:631/printers/ofis. Ağda bulunan yazıcılar ayrıca önerilir."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Yazıcı ekle",
+        "description": "{name} ({uri}) Family Hub'a eklensin mi?",
+        "data": {
+          "url": "Family Hub adresi"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "http:// ya da https:// ile başlayan bir adres yazın.",
+      "invalid_printer_uri": "ipp:// ya da ipps:// ile başlayan bir adres yazın.",
+      "cannot_connect": "Yazıcı cevap vermedi."
+    },
+    "abort": {
+      "single_instance_allowed": "Family Hub zaten kurulu; yazıcıları seçeneklerinden ekleyin.",
+      "already_configured": "Bu yazıcı zaten ekli.",
+      "printer_added": "Yazıcı Family Hub'a eklendi."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Family Hub",
+        "menu_options": {
+          "add_printer": "Yazıcı ekle",
+          "remove_printers": "Yazıcı çıkar",
+          "address": "Family Hub adresi"
+        }
+      },
+      "add_printer": {
+        "title": "Yazıcı ekle",
+        "data": {
+          "printer_uri": "Yazıcı adresi",
+          "name": "Ad"
+        },
+        "data_description": {
+          "printer_uri": "ipp:// ya da ipps:// adresi.",
+          "name": "Boş kalırsa yazıcının kendi adı kullanılır."
+        }
+      },
+      "remove_printers": {
+        "title": "Yazıcı çıkar",
+        "data": {
+          "remove": "Çıkarılacak yazıcılar"
+        }
+      },
+      "address": {
+        "title": "Family Hub adresi",
+        "data": {
+          "url": "Family Hub adresi"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "http:// ya da https:// ile başlayan bir adres yazın.",
+      "invalid_printer_uri": "ipp:// ya da ipps:// ile başlayan bir adres yazın.",
+      "cannot_connect": "Yazıcı cevap vermedi."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "printer": {
+        "state": {
+          "idle": "Boşta",
+          "printing": "Basıyor",
+          "stopped": "Durdu"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Family Hub kurulu değil."
+    },
+    "unknown_printer": {
+      "message": "{printer} bir Family Hub yazıcısı değil."
+    },
+    "foreign_url": {
+      "message": "{field} yapılandırılan Family Hub adresinde değil."
+    }
+  },
+  "services": {
+    "print": {
+      "name": "Yazdır",
+      "description": "Belgeyi Family Hub'dan indirir ve basar; sonucu Family Hub'a geri yazar. Family Hub kendisi çağırır.",
+      "fields": {
+        "printer": {
+          "name": "Yazıcı",
+          "description": "Yazıcının Family Hub sensörü."
+        },
+        "job_id": {
+          "name": "İş",
+          "description": "Family Hub'daki yazdırma işinin kimliği."
+        },
+        "url": {
+          "name": "Belge adresi",
+          "description": "Belgenin indirileceği adres; Family Hub adresinde olmalı."
+        },
+        "result_url": {
+          "name": "Sonuç adresi",
+          "description": "Sonucun yazılacağı adres; Family Hub adresinde olmalı."
+        },
+        "token": {
+          "name": "Token",
+          "description": "İşin tek kullanımlık token'ı, Bearer olarak gönderilir."
+        },
+        "document_name": {
+          "name": "Belge adı",
+          "description": "Yazıcıdaki iş adı."
+        },
+        "content_type": {
+          "name": "İçerik türü",
+          "description": "PDF, JPEG ya da PNG."
+        },
+        "copies": {
+          "name": "Kopya",
+          "description": "1-20."
+        },
+        "sides": {
+          "name": "Yüz",
+          "description": "Yazıcı destekliyorsa tek ya da çift yüz."
+        },
+        "color_mode": {
+          "name": "Renk",
+          "description": "Yazıcı destekliyorsa renkli ya da siyah-beyaz."
+        },
+        "media": {
+          "name": "Kâğıt",
+          "description": "IPP kâğıt adı, ör. iso_a4_210x297mm."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Family Hub",
+        "description": "Documents from Family Hub are printed on the printers added here.",
+        "data": {
+          "url": "Family Hub address",
+          "printer_uri": "Printer address (optional)"
+        },
+        "data_description": {
+          "url": "Print jobs are accepted only when their download and result addresses are on this address.",
+          "printer_uri": "An ipp:// or ipps:// address, e.g. ipp://192.168.1.10:631/printers/office. Printers found on the network are offered on their own."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Add printer",
+        "description": "Add {name} ({uri}) to Family Hub?",
+        "data": {
+          "url": "Family Hub address"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an http:// or https:// address.",
+      "invalid_printer_uri": "Enter an ipp:// or ipps:// address.",
+      "cannot_connect": "The printer did not answer."
+    },
+    "abort": {
+      "single_instance_allowed": "Family Hub is already set up; add printers in its options.",
+      "already_configured": "This printer is already added.",
+      "printer_added": "The printer was added to Family Hub."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Family Hub",
+        "menu_options": {
+          "add_printer": "Add a printer",
+          "remove_printers": "Remove printers",
+          "address": "Family Hub address"
+        }
+      },
+      "add_printer": {
+        "title": "Add a printer",
+        "data": {
+          "printer_uri": "Printer address",
+          "name": "Name"
+        },
+        "data_description": {
+          "printer_uri": "An ipp:// or ipps:// address.",
+          "name": "Leave empty to use the printer's own name."
+        }
+      },
+      "remove_printers": {
+        "title": "Remove printers",
+        "data": {
+          "remove": "Printers to remove"
+        }
+      },
+      "address": {
+        "title": "Family Hub address",
+        "data": {
+          "url": "Family Hub address"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an http:// or https:// address.",
+      "invalid_printer_uri": "Enter an ipp:// or ipps:// address.",
+      "cannot_connect": "The printer did not answer."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "printer": {
+        "state": {
+          "idle": "Idle",
+          "printing": "Printing",
+          "stopped": "Stopped"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Family Hub is not set up."
+    },
+    "unknown_printer": {
+      "message": "{printer} is not a Family Hub printer."
+    },
+    "foreign_url": {
+      "message": "The {field} is not on the configured Family Hub address."
+    }
+  },
+  "services": {
+    "print": {
+      "name": "Print",
+      "description": "Downloads a document from Family Hub and prints it; the result is sent back to Family Hub. Family Hub calls this itself.",
+      "fields": {
+        "printer": {
+          "name": "Printer",
+          "description": "The printer's Family Hub sensor."
+        },
+        "job_id": {
+          "name": "Job",
+          "description": "The Family Hub print job id."
+        },
+        "url": {
+          "name": "Document address",
+          "description": "Where the document is downloaded from; must be on the Family Hub address."
+        },
+        "result_url": {
+          "name": "Result address",
+          "description": "Where the result is posted; must be on the Family Hub address."
+        },
+        "token": {
+          "name": "Token",
+          "description": "The job's one-time token, sent as a Bearer token."
+        },
+        "document_name": {
+          "name": "Document name",
+          "description": "The job name on the printer."
+        },
+        "content_type": {
+          "name": "Content type",
+          "description": "PDF, JPEG or PNG."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "1 to 20."
+        },
+        "sides": {
+          "name": "Sides",
+          "description": "One-sided or two-sided, if the printer can."
+        },
+        "color_mode": {
+          "name": "Color mode",
+          "description": "Color or monochrome, if the printer can."
+        },
+        "media": {
+          "name": "Paper",
+          "description": "IPP media name, e.g. iso_a4_210x297mm."
+        }
+      }
+    }
+  }
+}
